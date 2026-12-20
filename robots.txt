@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miguelmariacastro.github.io/cat-sitter-andreia-poejo/sitemap.xml
