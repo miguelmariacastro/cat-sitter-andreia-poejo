@@ -210,7 +210,7 @@ footer a{color:#fff;text-decoration:none}
    </ul>
   </div>
   <div class="hero-art">
-   <div class="ph" data-foto="1"><div class="tag"><svg><use href="#cam"/></svg><b>Foto 1</b><span>Andreia com um gato ao colo (vertical)</span></div></div>
+   <div class="ph"><img src="img/foto-1.jpg" alt="Andreia Poejo com um gato laranja encostado à cara" width="618" height="1100" fetchpriority="high" style="object-position:50% 30%"></div>
    <div class="chip c1"><i></i>🐱 Cat sitting</div>
    <div class="chip c2"><i></i>🐶 Dog walking</div>
   </div>
@@ -220,8 +220,8 @@ footer a{color:#fff;text-decoration:none}
 <section class="band about" id="sobre" style="padding-top:0">
  <div class="wrap">
   <div class="duo rv">
-   <div class="ph" data-foto="2"><div class="tag"><svg><use href="#cam"/></svg><b>Foto 2</b><span>Andreia num passeio com um cão</span></div></div>
-   <div class="ph" data-foto="3"><div class="tag"><svg><use href="#cam"/></svg><b>Foto 3</b><span>Gato em casa, descansado</span></div></div>
+   <div class="ph"><img src="img/foto-2.jpg" alt="Andreia Poejo a escrever num caderno" loading="lazy"></div>
+   <div class="ph"><img src="img/foto-3.jpg" alt="Gato a lamber a cara da Andreia" loading="lazy"></div>
   </div>
   <div class="rv">
    <span class="kick">Sobre mim</span>
@@ -366,8 +366,8 @@ const S=[
 ['car','Boleia ao veterinário','Levo o teu animal ao veterinário ou ao banho e tosquia quando não podes ir tu.']];
 document.getElementById('svcs').innerHTML=S.map(s=>`<article class="svc rv${s[3]?' hl':''}"><div class="ico">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p><a data-wa="${s[1]}" href="#">Pedir orçamento →</a></article>`).join('');
 document.getElementById('svcSel').innerHTML=S.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Ainda não sei / quero conselho</option>';
-const G=[['Foto 4','Gato a brincar','t'],['Foto 5','Cão num passeio na natureza',''],['Foto 6','Andreia com um cão',''],['Foto 7','Gato à janela','t'],['Foto 8','Grupo de cães num passeio','w'],['Foto 9','Pormenor: patas ou focinho',''],['Foto 10','Gato a dormir',''],['Foto 11','Cão a correr na relva',''],['Foto 12','Momento de mimo','']];
-document.getElementById('gal').innerHTML=G.map((g,i)=>`<div class="ph rv ${g[2]}" data-foto="${i+4}"><div class="tag"><svg><use href="#cam"/></svg><b>${g[0]}</b><span>${g[1]}</span></div></div>`).join('');
+const G=[['foto-4','Gato malhado, o Oli, sentado na caminha','t'],['foto-5','Gato de pelo comprido a olhar para cima',''],['foto-6','Tutora a dar um beijinho ao seu gato',''],['foto-7','Gato malhado sentado à porta','t'],['foto-8','Gato laranja e branco deitado no móvel','w'],['foto-9','Gato laranja de olhos verdes',''],['foto-10','Gato malhado deitado na cama',''],['foto-11','Gata tricolor no arranhador','','50% 15%'],['foto-12','Gato de olhos azuis','']];
+document.getElementById('gal').innerHTML=G.map(g=>`<div class="ph rv ${g[2]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"${g[3]?` style="object-position:${g[3]}"`:''}></div>`).join('');
 const R=[['Fui de férias descansada. A Andreia mandava fotos todos os dias e a Mimi nem deu pela minha falta.','Sofia','Mimi · gata, Amora'],['O Bobi adora os passeios com a Andreia. Volta cansado e feliz, e ela é super pontual.','Ricardo','Bobi · Rafeiro, Seixal'],['O Tigre precisava de medicação duas vezes por dia e ela tratou de tudo com imenso cuidado.','Carla','Tigre · gato sénior, Corroios'],['Carinhosa, responsável e de total confiança. Já não chamo mais ninguém.','Miguel','Luna e Simba · gatos, Arrentela']];
 document.getElementById('track').innerHTML=R.map(r=>`<figure class="tcard"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>“${r[0]}”</blockquote><figcaption class="who">${r[1]}<span>${r[2]}</span></figcaption></figure>`).join('');
 const F=[['Que zonas cobres?','Seixal, Amora, Corroios, Arrentela, Fernão Ferro e arredores da Margem Sul. Se estás noutra zona, fala comigo.'],['Porque é melhor o gato ficar em casa do que num hotel?','Os gatos são muito territoriais. Em casa mantêm a rotina e os cheiros que conhecem, o que reduz muito o stress.'],['Quantas visitas por dia preciso?','Para a maioria dos gatos, uma visita por dia chega. Gatinhos, gatos idosos ou com medicação podem precisar de duas. Ajudo-te a decidir.'],['Como funciona a entrega das chaves?','Na visita de apresentação, que é grátis, combinamos tudo: chaves, rotina, alimentação e contactos de emergência.'],['Trabalhas aos fins de semana e feriados?','Sim, trabalho todos os dias, incluindo fins de semana e feriados.'],['Administras medicação?','Sim. Comprimidos, gotas ou injeções, sempre segundo as indicações do veterinário.']];
