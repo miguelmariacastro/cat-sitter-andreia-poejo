@@ -32,9 +32,12 @@
 /* VOICE: carinhosa, calma, de confiança — feminina sem ser infantil
    COLOUR: rosa #fe87a7 como acento, preto #0d0d0d, muito branco
    TYPE: Fraunces (títulos, itálico nos detalhes) + DM Sans */
-:root{--pink:#fe87a7;--pink-d:#d9577c;--pink-s:#fff0f4;--ink:#0d0d0d;--soft:#5c5558;--bg:#fff;--line:#f0e4e8;--r:18px}
+:root{--pink:#fe87a7;--pink-d:#d9577c;--pink-t:#b13a60;--pink-s:#fff0f4;--ink:#0d0d0d;--soft:#5c5558;--bg:#fff;--line:#f0e4e8;--r:18px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+::selection{background:var(--pink);color:var(--ink)}
+input,textarea{caret-color:var(--pink-t)}
+html{scrollbar-color:var(--pink) var(--pink-s)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0 0 .45em}
 h1{font-size:clamp(40px,6vw,74px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:22px}
@@ -59,7 +62,7 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 .logo svg{width:34px;height:34px;flex:none}
 .logo b{font:600 20px Fraunces,serif;letter-spacing:-.01em;display:block}
 .logo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.links{display:flex;gap:26px;margin-left:auto}.links a{text-decoration:none;font-weight:500}.links a:hover{color:var(--pink-d)}
+.links{display:flex;gap:26px;margin-left:auto}.links a{text-decoration:none;font-weight:500;padding:10px 0}.links a:hover{color:var(--pink-d)}
 .nav-cta{min-height:44px;padding:0 20px;font-size:15px}
 .burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;cursor:pointer}
 @media(max-width:920px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:16px max(5vw,18px)}.burger{display:block}.nav-cta{display:none}}
@@ -77,11 +80,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 .hero-art{position:relative;max-width:460px;width:100%;justify-self:center}
 .hero-art .ph{aspect-ratio:4/5;border-radius:220px 220px var(--r) var(--r)}
 .hero-art .chip{position:absolute;background:#fff;border-radius:999px;padding:10px 16px;box-shadow:0 14px 34px -14px rgb(13 13 13/.35);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.hero-art .chip i{width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none}
+.hero-art .chip svg{width:20px;height:20px;color:var(--pink-t);flex:none}
 .hero-art .c1{left:-6%;top:22%}.hero-art .c2{right:-4%;bottom:14%}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.area{display:flex;align-items:center;gap:8px;margin:22px 0 0;font-weight:500;color:var(--soft)}.area svg{width:18px;height:18px;color:var(--pink-t);flex:none}
 .ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500}
-.ticks li{display:flex;align-items:center;gap:8px}.ticks svg{width:18px;height:18px;color:var(--pink-d);flex:none}
+.ticks li{display:flex;align-items:center;gap:8px}.ticks svg{width:18px;height:18px;color:var(--pink-t);flex:none}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-art{order:-1;max-width:380px}.hero-art .c1{left:-2%}.hero-art .c2{right:-2%}}
 /* about */
 .about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,6vw,88px);align-items:center}
@@ -95,16 +99,27 @@ nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);ma
 /* services */
 .svcs{background:var(--ink);color:#fff}
 .svcs .lead{color:#c9c2c5}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.svc{border:1px solid rgb(255 255 255/.14);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,background .25s}
-.svc:hover{transform:translateY(-4px);border-color:var(--pink);background:rgb(254 135 167/.06)}
-.svc .ico{width:54px;height:54px;border-radius:50%;background:var(--pink);color:var(--ink);display:grid;place-items:center;margin-bottom:20px}
-.svc .ico svg{width:26px;height:26px}
-.svc p{color:#c9c2c5;flex:1}
-.svc a{color:var(--pink);font-weight:700;text-decoration:none;display:inline-flex;gap:6px;align-items:center}
-.svc a:hover{text-decoration:underline}
-.svc.hl{background:var(--pink);color:var(--ink);border-color:var(--pink)}.svc.hl p{color:#3a2a30}.svc.hl .ico{background:var(--ink);color:var(--pink)}.svc.hl a{color:var(--ink)}
-@media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.svc-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,4vw,56px);margin-top:44px;align-items:start}
+.feat{background:var(--pink);color:var(--ink);border-radius:24px;padding:clamp(28px,4vw,44px);position:sticky;top:96px}
+.feat .ico{width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--pink);display:grid;place-items:center;margin-bottom:22px}
+.feat .ico svg{width:30px;height:30px}
+.feat h3{font-size:clamp(28px,3vw,36px)}
+.feat p{color:#3a2a30;font-size:17px}
+.feat ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.feat li svg{width:20px;height:20px;flex:none;margin-top:2px}
+.svl{list-style:none;padding:0;margin:0;border-top:1px solid rgb(255 255 255/.16)}
+.svl li{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:20px 4px;border-bottom:1px solid rgb(255 255 255/.16);transition:background .25s}
+.svl li:hover{background:rgb(254 135 167/.07)}
+.svl .ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--pink);color:var(--pink);display:grid;place-items:center}
+.svl .ico svg{width:22px;height:22px}
+.svl h3{font-size:20px;margin:0 0 4px}
+.svl p{color:#c9c2c5;margin:0;font-size:15px;line-height:1.5}
+.svl a{color:var(--pink);text-decoration:none;font-weight:700;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgb(255 255 255/.2)}
+.svl a:hover{background:var(--pink);color:var(--ink)}
+.svl a svg{width:18px;height:18px}
+@media(max-width:920px){.svc-wrap{grid-template-columns:1fr}.feat{position:static}}
+@media(max-width:480px){.svl li{grid-template-columns:40px 1fr;gap:14px}.svl a{grid-column:2;width:auto;height:auto;border:0;justify-self:start;padding:8px 0;min-height:44px;display:flex;align-items:center;gap:6px}.svl a::before{content:"Pedir orçamento"}}
 /* booking */
 .book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
 .steps{list-style:none;padding:0;margin:28px 0 0;counter-reset:s}
@@ -133,7 +148,7 @@ form small{color:var(--soft);text-align:center}
 .track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none;margin-top:36px}
 .track::-webkit-scrollbar{display:none}
 .tcard{flex:0 0 min(380px,86%);scroll-snap-align:start;background:#fff;border-radius:var(--r);padding:30px;margin:0}
-.stars{color:var(--pink-d);letter-spacing:3px;margin-bottom:12px}
+.stars{color:var(--pink-t);letter-spacing:3px;margin-bottom:12px}
 .tcard blockquote{margin:0 0 18px;font:italic 500 20px/1.45 Fraunces,serif}
 .who{font-weight:700}.who span{display:block;font-weight:400;color:var(--soft);font-size:14px}
 .arrows{display:flex;gap:10px}
@@ -156,7 +171,7 @@ details p{color:var(--soft);padding-right:44px}
 .rows li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid rgb(255 255 255/.14)}
 .rows svg{width:22px;height:22px;flex:none;color:var(--pink);margin-top:2px}
 .rows b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#a9a1a5;font-weight:700}
-.rows a{text-decoration:none;font-weight:500;word-break:break-word}.rows a:hover{color:var(--pink)}
+.rows a{text-decoration:none;font-weight:500;word-break:break-word;display:inline-block;padding:10px 0;margin:-10px 0}.rows a:hover{color:var(--pink)}
 .map{border-radius:var(--r);overflow:hidden;min-height:380px;background:#1e1e1e}
 .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:grayscale(.3)}
 .soc{display:flex;gap:10px;flex-wrap:wrap}
@@ -166,15 +181,17 @@ details p{color:var(--soft);padding-right:44px}
 @media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#a9a1a5;font-size:14px;padding:28px max(5vw,18px) 96px;border-top:1px solid rgb(255 255 255/.12)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-footer a{color:#fff;text-decoration:none}
+footer a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:12px 0;margin:-12px 0}
 /* floating actions (mobile-first conversion) */
 .fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;gap:10px}
 .fab a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px -10px rgb(0 0 0/.45);transition:transform .2s}
 .fab a:hover{transform:scale(1.07)}.fab svg{width:28px;height:28px}
 .fab .w{background:#25d366;color:#fff}.fab .c{background:var(--ink);color:var(--pink)}
 @media(min-width:921px){.fab .c{display:none}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.svc{transition:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes reveal{from{clip-path:inset(100% 0 0 0 round 220px 220px 18px 18px)}to{clip-path:inset(0 0 0 0 round 220px 220px 18px 18px)}}
+.hero .wrap>div:first-child>*{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.hero .wrap>div:first-child>*:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>*:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>*:nth-child(n+4){animation-delay:.24s}
+.hero-art .ph{animation:reveal 1.1s cubic-bezier(.16,1,.3,1) .1s both}.hero-art .chip{animation:rise .7s cubic-bezier(.16,1,.3,1) .7s both}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}html{scroll-behavior:auto}.btn,.svc{transition:none}}
 </style>
 </head>
 <body>
@@ -201,13 +218,13 @@ footer a{color:#fff;text-decoration:none}
 <header class="band hero" id="top">
  <div class="wrap">
   <div>
-   <span class="kick">Seixal · Amora · Margem Sul</span>
    <h1>O teu gato em casa, o teu cão <em>a passear</em>.</h1>
    <p class="lead">Sou a Andreia, cat sitter e dog walker. Cuido dos teus animais com calma e carinho, na rotina deles, enquanto estás fora. Todos os dias, com fotos para ficares descansado.</p>
    <div class="cta">
     <a class="btn d" data-wa href="#"><svg><use href="#wa"/></svg>Falar no WhatsApp</a>
     <a class="btn o" href="tel:+351961205426"><svg><use href="#tel"/></svg>961 205 426</a>
    </div>
+   <p class="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Seixal, Amora e toda a Margem Sul</p>
    <ul class="ticks">
     <li><svg><use href="#ok"/></svg>Todos os dias</li>
     <li><svg><use href="#ok"/></svg>Fotos diárias</li>
@@ -216,25 +233,23 @@ footer a{color:#fff;text-decoration:none}
   </div>
   <div class="hero-art">
    <div class="ph"><img src="img/foto-1.jpg" alt="Andreia Poejo com um gato laranja encostado à cara" width="618" height="1100" fetchpriority="high" style="object-position:50% 30%"></div>
-   <div class="chip c1"><i></i>🐱 Cat sitting</div>
-   <div class="chip c2"><i></i>🐶 Dog walking</div>
+   <div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-8l-1-7 4 3h8l4-3-1 7v8z"/><path d="M9.5 13h.01M14.5 13h.01M11 16h2"/></svg>Cat sitting</div>
+   <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2-7 3 3v4M7 12l3-4 4 1 2 3M14 9l1 4"/></svg>Dog walking</div>
   </div>
  </div>
 </header>
 
 <section class="band about" id="sobre" style="padding-top:0">
  <div class="wrap">
-  <div class="duo rv">
-   <div class="ph"><img src="img/foto-2.jpg" alt="Andreia Poejo a escrever num caderno" loading="lazy"></div>
-   <div class="ph"><img src="img/foto-3.jpg" alt="Gato a lamber a cara da Andreia" loading="lazy"></div>
+  <div class="duo">
+   <div class="ph"><img src="img/foto-2.jpg" alt="Andreia Poejo a escrever num caderno" loading="lazy" decoding="async" width="819" height="900"></div>
+   <div class="ph"><img src="img/foto-3.jpg" alt="Gato a lamber a cara da Andreia" loading="lazy" decoding="async" width="900" height="900"></div>
   </div>
-  <div class="rv">
-   <span class="kick">Sobre mim</span>
+  <div>
    <h2>Cuido deles como se fossem <em>meus</em></h2>
    <p>Os animais sempre fizeram parte da minha vida. Percebi que muitos tutores da Margem Sul precisavam de alguém de confiança para cuidar dos gatos quando estão fora e para dar aos cães os passeios que eles merecem.</p>
    <p>Os gatos ficam mais tranquilos no seu território, por isso vou a tua casa e mantenho a rotina deles: comida, água, caixa de areia, brincadeira e mimo. Os cães passeiam ao seu ritmo, de preferência na natureza, com muitos cheiros para explorar.</p>
    <p>Recebes fotos e notícias todos os dias, para saberes sempre como estão.</p>
-   <div class="facts"><div><b>7/7</b><span>todos os dias</span></div><div><b>📸</b><span>fotos diárias</span></div><div><b>💊</b><span>medicação</span></div></div>
    <div class="sig">Andreia</div>
   </div>
  </div>
@@ -242,17 +257,15 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="band svcs" id="servicos">
  <div class="wrap">
-  <span class="kick">Serviços</span>
   <h2>Tudo o que o teu animal precisa, <em>sem sair de casa</em></h2>
   <p class="lead">Cada serviço é ajustado ao teu animal. Diz-me o que precisas e envio-te um orçamento sem compromisso.</p>
-  <div class="grid" id="svcs"></div>
+  <div class="svc-wrap" id="svcs"></div>
  </div>
 </section>
 
 <section class="band book" id="marcar">
  <div class="wrap">
-  <div class="rv">
-   <span class="kick">Marcação</span>
+  <div>
    <h2>Marca em <em>2 minutos</em></h2>
    <p class="lead">Preenche o pedido e ele chega-me logo ao WhatsApp. Respondo o mais depressa possível.</p>
    <ol class="steps">
@@ -261,13 +274,13 @@ footer a{color:#fff;text-decoration:none}
     <li><div><b>Ficas descansado</b><span>Eu trato de tudo e envio-te fotos todos os dias.</span></div></li>
    </ol>
   </div>
-  <form id="bk" class="rv" novalidate>
+  <form id="bk" novalidate>
    <div class="row">
     <label>O teu nome<input name="nome" autocomplete="name" required placeholder="Ex: Joana"></label>
     <label>Nome do animal<input name="animal" placeholder="Ex: Mimi"></label>
    </div>
    <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend style="font-weight:700;font-size:14px;margin-bottom:6px">Tenho</legend>
-    <div class="pets"><label><input type="checkbox" name="tipo" value="gato" checked> 🐱 Gato</label><label><input type="checkbox" name="tipo" value="cão"> 🐶 Cão</label><label><input type="checkbox" name="tipo" value="outro"> 🐾 Outro</label></div>
+    <div class="pets"><label><input type="checkbox" name="tipo" value="gato" checked> Gato</label><label><input type="checkbox" name="tipo" value="cão"> Cão</label><label><input type="checkbox" name="tipo" value="outro"> Outro</label></div>
    </fieldset>
    <label>Serviço<select name="servico" id="svcSel"></select></label>
    <div class="row">
@@ -285,7 +298,7 @@ footer a{color:#fff;text-decoration:none}
 <section class="band" id="galeria" style="padding-top:0">
  <div class="wrap">
   <div class="head">
-   <div><span class="kick">Galeria</span><h2>Os meus <em>clientes</em> de quatro patas</h2></div>
+   <div><h2>Os meus <em>clientes</em> de quatro patas</h2></div>
    <a class="btn o" href="https://www.instagram.com/cat_sitter_andreia_poejo/" target="_blank" rel="noopener">Ver mais no Instagram</a>
   </div>
   <div class="gal" id="gal"></div>
@@ -295,7 +308,7 @@ footer a{color:#fff;text-decoration:none}
 <section class="band tst" id="testemunhos">
  <div class="wrap">
   <div class="head">
-   <div><span class="kick">Testemunhos</span><h2>O que dizem <em>os tutores</em></h2></div>
+   <div><h2>O que dizem <em>os tutores</em></h2></div>
    <div class="arrows"><button id="prev" aria-label="Testemunho anterior">←</button><button id="next" aria-label="Testemunho seguinte">→</button></div>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Testemunhos"></div>
@@ -305,7 +318,6 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="band faq">
  <div class="wrap">
-  <span class="kick">Perguntas frequentes</span>
   <h2>Tens <em>dúvidas</em>?</h2>
   <div id="faq"></div>
  </div>
@@ -314,7 +326,6 @@ footer a{color:#fff;text-decoration:none}
 <section class="band contact" id="contacto">
  <div class="wrap">
   <div>
-   <span class="kick">Contacto</span>
    <h2>Vamos falar sobre o teu <em>patudo</em>?</h2>
    <p class="lead">A visita de apresentação é grátis e sem compromisso.</p>
    <ul class="rows">
@@ -369,10 +380,10 @@ const S=[
 ['home','Cuidados da casa','Enquanto lá estou, rego as plantas, recolho o correio e abro as janelas, para a casa parecer habitada.'],
 ['heart','Animais seniores e especiais','Cuidados com calma e atenção redobrada para animais idosos, em recuperação ou com necessidades especiais.'],
 ['car','Boleia ao veterinário','Levo o teu animal ao veterinário ou ao banho e tosquia quando não podes ir tu.']];
-document.getElementById('svcs').innerHTML=S.map(s=>`<article class="svc rv${s[3]?' hl':''}"><div class="ico">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p><a data-wa="${s[1]}" href="#">Pedir orçamento →</a></article>`).join('');
+const F0=S[0];document.getElementById('svcs').innerHTML=`<article class="feat"><div class="ico">${svg(F0[0])}</div><h3>${F0[1]}</h3><p>${F0[2]}</p><ul>${['Comida, água e caixa de areia','Brincadeira e mimo','Fotos e notícias em cada visita','Medicação, se for preciso'].map(t=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${t}</li>`).join('')}</ul><a class="btn d" data-wa="${F0[1]}" href="#"><svg><use href="#wa"/></svg>Pedir orçamento</a></article><ul class="svl">${S.slice(1).map(s=>`<li><div class="ico">${svg(s[0])}</div><div><h3>${s[1]}</h3><p>${s[2]}</p></div><a data-wa="${s[1]}" href="#" aria-label="Pedir orçamento: ${s[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul>`;
 document.getElementById('svcSel').innerHTML=S.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Ainda não sei / quero conselho</option>';
 const G=[['foto-4','Gato malhado, o Oli, sentado na caminha','t'],['foto-5','Gato de pelo comprido a olhar para cima',''],['foto-6','Tutora a dar um beijinho ao seu gato',''],['foto-7','Gato malhado sentado à porta','t'],['foto-8','Gato laranja e branco deitado no móvel','w'],['foto-9','Gato laranja de olhos verdes',''],['foto-10','Gato malhado deitado na cama',''],['foto-11','Gata tricolor no arranhador','','50% 15%'],['foto-12','Gato de olhos azuis','']];
-document.getElementById('gal').innerHTML=G.map(g=>`<div class="ph rv ${g[2]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"${g[3]?` style="object-position:${g[3]}"`:''}></div>`).join('');
+document.getElementById('gal').innerHTML=G.map(g=>`<div class="ph ${g[2]}"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy" decoding="async"${g[3]?` style="object-position:${g[3]}"`:''}></div>`).join('');
 const R=[['Fui de férias descansada. A Andreia mandava fotos todos os dias e a Mimi nem deu pela minha falta.','Sofia','Mimi · gata, Amora'],['O Bobi adora os passeios com a Andreia. Volta cansado e feliz, e ela é super pontual.','Ricardo','Bobi · Rafeiro, Seixal'],['O Tigre precisava de medicação duas vezes por dia e ela tratou de tudo com imenso cuidado.','Carla','Tigre · gato sénior, Corroios'],['Carinhosa, responsável e de total confiança. Já não chamo mais ninguém.','Miguel','Luna e Simba · gatos, Arrentela']];
 document.getElementById('track').innerHTML=R.map(r=>`<figure class="tcard"><div class="stars" aria-label="5 estrelas">★★★★★</div><blockquote>“${r[0]}”</blockquote><figcaption class="who">${r[1]}<span>${r[2]}</span></figcaption></figure>`).join('');
 const F=[['Que zonas cobres?','Seixal, Amora, Corroios, Arrentela, Fernão Ferro e arredores da Margem Sul. Se estás noutra zona, fala comigo.'],['Porque é melhor o gato ficar em casa do que num hotel?','Os gatos são muito territoriais. Em casa mantêm a rotina e os cheiros que conhecem, o que reduz muito o stress.'],['Quantas visitas por dia preciso?','Para a maioria dos gatos, uma visita por dia chega. Gatinhos, gatos idosos ou com medicação podem precisar de duas. Ajudo-te a decidir.'],['Como funciona a entrega das chaves?','Na visita de apresentação, que é grátis, combinamos tudo: chaves, rotina, alimentação e contactos de emergência.'],['Trabalhas aos fins de semana e feriados?','Sim, trabalho todos os dias, incluindo fins de semana e feriados.'],['Administras medicação?','Sim. Comprimidos, gotas ou injeções, sempre segundo as indicações do veterinário.']];
@@ -393,8 +404,6 @@ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='Ar
 const bu=document.getElementById('burger'),ln=document.getElementById('links');
 bu.onclick=()=>{const o=ln.classList.toggle('open');bu.setAttribute('aria-expanded',o)};
 ln.addEventListener('click',e=>{if(e.target.closest('a')){ln.classList.remove('open');bu.setAttribute('aria-expanded',false)}});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }
 </script>
 </body>
